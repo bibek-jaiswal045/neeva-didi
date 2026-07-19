@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171B34">
+<title>For Didi — A Birthday Letter</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕯️</text></svg>">
+
+<!--
+  ============================================================
+  HOW TO PERSONALIZE THIS PAGE (read this before sharing it!)
+  ============================================================
+  1. Scroll down to the "EDIT ME" block inside <script> near the
+     bottom — set her name, your letter, the "why I built this"
+     lines, the small true things, and the gift note there.
+     The default text is a starting point — the page lands hardest
+     when you swap in the specific things only the two of you know.
+
+  2. PHOTOS: put your photo files in a folder called "photos"
+     next to this file, e.g.
+        didi-site/
+          index.html
+          photos/1.jpg
+          photos/2.jpg
+          audio/background-music.mp3
+     Then list them in the PHOTOS array below (filename + caption).
+     Until you add real files, placeholder cards will show instead
+     so nothing looks broken.
+
+  3. BACKGROUND MUSIC: save your music file as audio/background-music.mp3
+     and it will play automatically when she opens the letter.
+
+  4. To actually send this to your sister: the simplest way is to
+     zip this whole folder and share it, or host it for free on
+     something like Netlify Drop / GitHub Pages and just send her
+     the link.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Literata:ital,opsz,wght@0,18..144,400;0,18..144,500;0,18..144,600;1,18..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --night: #171B34;
+    --night-2: #232963;
+    --night-3: #2E3570;
+    --candle: #F5A54B;
+    --candle-light: #FFD98A;
+    --candle-deep: #d97f2e;
+    --paper: #F8F1E1;
+    --paper-2: #F1E6CE;
+    --rose: #E2949B;
+    --ink: #2B2440;
+    --ink-soft: #4a4160;
+    --star: #ffffff;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background: var(--night);
+    color: var(--paper);
+    font-family: 'Literata', serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  h1,h2,h3, .script{
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .label{
+    font-family:'Manrope', sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-size: .72rem;
+    color: var(--candle-light);
+    opacity:.85;
+  }
+
+  button{ font-family:'Manrope', sans-serif; cursor:pointer; border:none; }
+
+  /* ---------- starfield ---------- */
+  #stars{
+    position: fixed; inset:0; z-index:0; pointer-events:none;
+  }
+
+  section{
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    padding: 6rem 6vw;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+
+  /* ---------- floating companion candle ---------- */
+  #companion-candle{
+    position: fixed;
+    bottom: 22px; right: 22px;
+    width: 40px; height: 70px;
+    z-index: 40;
+    opacity: .55;
+    transform: scale(.85);
+    transition: opacity .4s ease, transform .4s ease;
+    pointer-events:none;
+  }
+  #companion-candle.near{ opacity: 1; transform: scale(1.15); }
+  #companion-candle.hide{ opacity: 0; transform: scale(.6); }
+
+  .flame{
+    width: 14px; height: 22px;
+    margin: 0 auto;
+    background: radial-gradient(circle at 50% 70%, var(--candle-light), var(--candle) 60%, transparent 75%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform-origin: bottom center;
+    animation: flicker 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px var(--candle));
+  }
+  @keyframes flicker{
+    0%,100%{ transform: scaleY(1) rotate(-1deg); }
+    25%{ transform: scaleY(1.08) rotate(2deg); }
+    50%{ transform: scaleY(.92) rotate(-2deg); }
+    75%{ transform: scaleY(1.05) rotate(1deg); }
+  }
+  .wax{
+    width: 16px; height: 40px; margin: 4px auto 0;
+    background: linear-gradient(180deg, var(--paper-2), var(--paper));
+    border-radius: 3px;
+  }
+
+  /* ---------- ENTRY ---------- */
+  #entry{
+    align-items:center; text-align:center; gap: 1.6rem;
+  }
+  #entry .eyebrow{ letter-spacing:.3em; }
+  #entry h1{
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    color: var(--paper);
+    text-shadow: 0 0 40px rgba(245,165,75,.25);
+  }
+  #entry p.sub{
+    font-family:'Literata', serif; font-style: italic;
+    color: var(--paper-2); opacity:.85; max-width: 40ch;
+  }
+  #enterBtn{
+    margin-top: 1rem;
+    background: var(--candle);
+    color: var(--ink);
+    padding: .95rem 2.2rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 8px 30px rgba(245,165,75,.35);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  #enterBtn:hover{ transform: translateY(-2px); box-shadow: 0 12px 34px rgba(245,165,75,.5); }
+  #enterBtn:focus-visible{ outline: 3px solid var(--candle-light); outline-offset: 3px; }
+
+  .big-candle-deco{ width:60px; }
+  .big-candle-deco .flame{ width:20px; height:30px; }
+  .big-candle-deco .wax{ width:24px; height:56px; }
+
+  .scroll-cue{
+    position:absolute; bottom: 2.4rem; left:50%; transform:translateX(-50%);
+    font-family:'Manrope',sans-serif; font-size:.75rem; letter-spacing:.2em;
+    color: var(--paper-2); opacity:.6;
+    display:flex; flex-direction:column; align-items:center; gap:.4rem;
+  }
+  .scroll-cue span{
+    width:1px; height:26px; background: var(--paper-2);
+    animation: scrollDown 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollDown{ 0%{transform:scaleY(0); opacity:0;} 40%{transform:scaleY(1); opacity:1;} 100%{transform:scaleY(1); opacity:0;} }
+
+  /* ---------- LETTER ---------- */
+  #letter{ align-items:center; }
+  .envelope-tag{ text-align:center; margin-bottom: 2rem; }
+  .letter-card{
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 3rem clamp(1.6rem, 5vw, 3.6rem);
+    box-shadow: 0 30px 70px rgba(0,0,0,.45);
+    position: relative;
+    opacity:0; transform: translateY(40px) rotate(-1deg);
+    transition: opacity .9s ease, transform .9s ease;
+  }
+  .letter-card.visible{ opacity:1; transform: translateY(0) rotate(-0.6deg); }
+  .letter-card::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:8px;
+    background: repeating-linear-gradient(45deg, var(--rose), var(--rose) 10px, transparent 10px, transparent 20px);
+    border-radius: 6px 6px 0 0;
+    opacity:.55;
+  }
+  .letter-greeting{ font-family:'Caveat', cursive; font-size: 2.6rem; color: var(--ink); margin-bottom:1rem; }
+  .letter-body p{
+    font-size: 1.08rem; line-height: 1.9; margin-bottom: 1.15rem; color: var(--ink-soft);
+    opacity:0; transform: translateY(12px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .letter-card.visible .letter-body p{ opacity:1; transform:none; }
+  .letter-sign{
+    font-family:'Caveat', cursive; font-size: 2.2rem; margin-top: 1.4rem; color: var(--ink);
+    text-align:right;
+    opacity:0; transition: opacity .8s ease;
+  }
+  .letter-card.visible .letter-sign{ opacity:1; }
+
+  /* ---------- WHY (the feeling behind this page) ---------- */
+  #why{
+    min-height: 70vh;
+    align-items:center; text-align:center;
+  }
+  #why h2{ font-size: clamp(2.2rem,5.5vw,3.4rem); color: var(--candle-light); margin: .8rem 0 2rem; }
+  .why-body{ max-width: 52ch; }
+  .why-body p{
+    font-style: italic; font-size: 1.12rem; line-height: 2;
+    color: var(--paper-2); margin-bottom: 1.4rem;
+    opacity:0; transform: translateY(14px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  #why.visible .why-body p{ opacity:.92; transform:none; }
+  .why-rule{
+    width: 60px; height: 1px; margin: 0 auto;
+    background: linear-gradient(90deg, transparent, var(--candle), transparent);
+    opacity:.7;
+  }
+
+  /* ---------- MEMORIES ---------- */
+  #memories{ padding-left:0; padding-right:0; }
+  #memories .mem-head{ padding: 0 6vw; margin-bottom: 2.4rem; text-align:center;}
+  #memories h2, #notes h2{ font-size: clamp(2.4rem,6vw,3.6rem); color: var(--paper); }
+
+  .mem-rail{
+    display:flex; gap: 1.6rem;
+    overflow-x: auto;
+    padding: 1rem 6vw 2.5rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mem-rail::-webkit-scrollbar{ height:8px; }
+  .mem-rail::-webkit-scrollbar-thumb{ background: var(--night-3); border-radius:4px; }
+
+  .mem-card{
+    flex: 0 0 280px;
+    scroll-snap-align: center;
+    background: var(--night-2);
+    border-radius: 10px;
+    overflow:hidden;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    opacity: .35; transform: scale(.94);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .mem-card.in-view{ opacity:1; transform: scale(1); }
+  .mem-photo{
+    width:100%; aspect-ratio: 4/5; object-fit: cover; display:block;
+    background: linear-gradient(135deg, var(--night-3), var(--night-2));
+  }
+  .mem-photo-fallback{
+    width:100%; aspect-ratio:4/5; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding: 1rem; font-family:'Manrope',sans-serif; font-size:.78rem;
+    color: var(--paper-2); opacity:.7; background: linear-gradient(135deg, var(--night-3), var(--night-2));
+  }
+  .mem-caption{
+    padding: .9rem 1.1rem 1.2rem; font-family:'Literata', serif; font-style: italic;
+    font-size:.95rem; color: var(--paper-2);
+  }
+
+  /* ---------- NOTES (small true things) ---------- */
+  #notes{ align-items:center; min-height: 80vh; }
+  #notes .mem-head{ margin-bottom: 2.6rem; text-align:center; }
+  .notes-grid{
+    display:flex; flex-wrap:wrap; justify-content:center; gap: 1.4rem;
+    max-width: 900px;
+  }
+  .note{
+    background: var(--paper);
+    color: var(--ink);
+    font-family:'Caveat', cursive;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    padding: 1.3rem 1.4rem 1.5rem;
+    width: 230px;
+    border-radius: 3px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.4);
+    opacity:0; transform: translateY(24px) rotate(0deg);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .note::before{
+    content:""; display:block; width: 46px; height: 14px;
+    margin: -1.9rem auto .9rem;
+    background: rgba(226,148,155,.5);
+    transform: rotate(-3deg);
+  }
+  .note.in-view{ opacity:1; }
+  .note:nth-child(odd).in-view{ transform: translateY(0) rotate(-2.2deg); }
+  .note:nth-child(even).in-view{ transform: translateY(0) rotate(1.8deg); }
+
+  /* ---------- PHOTOBOOTH ---------- */
+  #booth{ align-items:center; text-align:center; }
+  #booth h2{ font-size: clamp(2.4rem,6vw,3.6rem); color: var(--paper); }
+  .booth-sub{
+    font-style:italic; color:var(--paper-2); opacity:.85;
+    max-width:44ch; margin:.9rem auto 0; line-height:1.8;
+  }
+  #boothStart{
+    margin-top:1.8rem;
+    background:var(--candle); color:var(--ink);
+    padding:.95rem 2.2rem; border-radius:999px;
+    font-weight:700; font-size:1rem;
+    box-shadow: 0 8px 30px rgba(245,165,75,.35);
+    transition: transform .25s ease;
+  }
+  #boothStart:hover{ transform: translateY(-2px); }
+  #boothStart:focus-visible{ outline: 3px solid var(--candle-light); outline-offset: 3px; }
+  .booth-frame{
+    position:relative;
+    width:min(480px, 88vw);
+    margin:2rem auto 0;
+    border:10px solid var(--paper); border-radius:8px;
+    overflow:hidden;
+    background:var(--night-2);
+    box-shadow: 0 30px 70px rgba(0,0,0,.5);
+    display:none;
+  }
+  .booth-frame video{ width:100%; display:block; transform: scaleX(-1); }
+  .booth-count{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Caveat',cursive; font-size:8rem; color:var(--candle-light);
+    text-shadow: 0 4px 30px rgba(0,0,0,.6);
+    pointer-events:none;
+  }
+  .booth-prompt{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:2.2rem 1rem .9rem;
+    background:linear-gradient(transparent, rgba(23,27,52,.9));
+    font-family:'Caveat',cursive; font-size:1.7rem; color:var(--paper);
+    pointer-events:none;
+  }
+  .booth-actions{ display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-top:1.6rem; }
+  .booth-actions[hidden]{ display:none; }
+  .booth-actions button{
+    background:var(--night-3); color:var(--paper);
+    padding:.75rem 1.5rem; border-radius:999px;
+    font-weight:600; font-size:.88rem;
+    border:1px solid rgba(245,165,75,.35);
+  }
+  #boothStrip{ background:var(--candle); color:var(--ink); border:none; }
+  .booth-gallery{ display:flex; flex-wrap:wrap; gap:1.3rem; justify-content:center; margin-top:2rem; }
+  .photo-card{
+    background:var(--paper); padding:10px 10px 6px; border-radius:3px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.4);
+    width:190px;
+  }
+  .photo-card:nth-child(odd){ transform: rotate(-1.6deg); }
+  .photo-card:nth-child(even){ transform: rotate(1.4deg); }
+  .photo-card img{ width:100%; display:block; border-radius:2px; }
+  .pc-cap{
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'Caveat',cursive; font-size:1.15rem; color:var(--ink);
+    padding:.45rem .1rem .3rem;
+  }
+  .pc-dl{
+    width:30px; height:30px; border-radius:50%;
+    background:var(--ink); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none; font-size:.9rem;
+  }
+  #flash{ position:fixed; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:70; }
+  #flash.pop{ animation: flashPop .5s ease-out; }
+  @keyframes flashPop{ 0%{opacity:0} 12%{opacity:.95} 100%{opacity:0} }
+
+  /* ---------- WISH / CANDLE ---------- */
+  #wish{ align-items:center; text-align:center; }
+  #wish h2{ font-size: clamp(2.4rem,6vw,3.8rem); margin-bottom:.6rem; }
+  #wish .label{ margin-bottom: 1rem; }
+
+  .candle-rig{ position:relative; margin: 2.2rem auto; width: 140px; height: 240px; }
+  .candle-rig .wax{ width: 70px; height:150px; margin: 40px auto 0; border-radius:6px; }
+  .candle-rig .flame{ width: 34px; height: 52px; }
+  .candle-rig .flame.out{ animation:none; opacity:0; transform: scaleY(0); }
+  .smoke{
+    position:absolute; top: 26px; left:50%; width:6px; height:6px; border-radius:50%;
+    background: rgba(230,230,240,.5); opacity:0; filter: blur(2px);
+  }
+  .smoke.show{ animation: smokeRise 1.6s ease-out forwards; }
+  @keyframes smokeRise{
+    0%{ opacity:.7; transform: translate(-50%,0) scale(1); }
+    100%{ opacity:0; transform: translate(-70%,-90px) scale(4); }
+  }
+
+  #blowBtn{
+    position:relative;
+    background: var(--rose);
+    color: var(--ink);
+    padding: 1rem 2.2rem;
+    border-radius: 999px;
+    font-weight:700;
+    font-size: 1rem;
+    overflow:hidden;
+    box-shadow: 0 8px 26px rgba(226,148,155,.35);
+  }
+  #blowBtn:focus-visible{ outline: 3px solid var(--candle-light); outline-offset: 3px; }
+  #blowBtn .fill{
+    position:absolute; inset:0; background: rgba(255,255,255,.35);
+    transform-origin:left; transform: scaleX(0);
+  }
+  #blowBtn span{ position:relative; }
+  .mic-note{ font-family:'Manrope',sans-serif; font-size:.78rem; opacity:.75; margin-top:.9rem; max-width:36ch; }
+  #micEnable{
+    background:none; color: var(--candle-light);
+    font-size:.78rem; text-decoration: underline; padding:0;
+  }
+
+  .countdown{
+    font-family:'Caveat', cursive; font-size: 5rem; color: var(--candle-light);
+    height: 1.2em;
+  }
+  .wish-after{
+    font-family:'Caveat', cursive; font-size: 1.8rem; color: var(--candle-light);
+    opacity:0; transition: opacity 1.2s ease;
+    max-width: 30ch;
+  }
+  .wish-after.show{ opacity:1; }
+
+  /* ---------- lanterns ---------- */
+  .lantern{
+    position:fixed; z-index:55; width:44px; height:60px; pointer-events:none;
+    background: linear-gradient(180deg, var(--candle-light), var(--candle) 65%, var(--candle-deep));
+    border-radius: 10px 10px 14px 14px / 8px 8px 20px 20px;
+    box-shadow: 0 0 34px 10px rgba(245,165,75,.4), inset 0 -14px 18px rgba(180,80,20,.5);
+    opacity:0;
+  }
+  .lantern::after{
+    content:""; position:absolute; left:50%; bottom:-6px;
+    width:12px; height:7px; transform:translateX(-50%);
+    background: var(--candle-deep); border-radius:0 0 4px 4px;
+  }
+
+  /* ---------- SURPRISE ---------- */
+  #surprise{ align-items:center; text-align:center; display:none; }
+  #surprise.show{ display:flex; }
+  .veil{
+    font-family:'Manrope',sans-serif; opacity:.55; font-size:.85rem;
+  }
+  .gift-card{
+    max-width: 560px; margin: 0 auto;
+    background: linear-gradient(160deg, var(--paper), var(--paper-2));
+    color: var(--ink); border-radius: 14px;
+    padding: 2.6rem clamp(1.6rem,5vw,3rem);
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    display:none;
+  }
+  .gift-card.show{ display:block; animation: giftPop .7s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes giftPop{ 0%{ opacity:0; transform: scale(.85) translateY(20px); } 100%{ opacity:1; transform: scale(1) translateY(0); } }
+  .gift-card h3{ font-size: 2.4rem; margin-bottom: 1rem; }
+  .gift-card p{ font-size: 1.05rem; line-height:1.85; margin-bottom: .6rem; color: var(--ink-soft); }
+
+  #downloadBtn{
+    margin-top: 1.6rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: .85rem 1.8rem;
+    border-radius: 999px;
+    font-weight:600;
+    font-size:.92rem;
+    display:none;
+  }
+  #downloadBtn.show{ display:inline-block; }
+
+  /* ---------- confetti ---------- */
+  #confetti-canvas{
+    position: fixed; inset:0; pointer-events:none; z-index: 60;
+  }
+
+  footer{
+    position:relative; z-index:1;
+    text-align:center; padding: 3rem 6vw 5rem;
+    font-family:'Manrope',sans-serif; font-size:.75rem; color: var(--paper-2); opacity:.5;
+  }
+  footer .ps{
+    font-family:'Caveat', cursive; font-size: 1.5rem;
+    color: var(--candle-light); opacity:.9;
+    margin-top: 1.2rem; max-width: 40ch; margin-left:auto; margin-right:auto;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 560px){
+    section{ padding: 5rem 6vw; }
+    .mem-card{ flex-basis: 240px; }
+    .note{ width: 46%; min-width: 150px; font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="confetti-canvas"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<div id="companion-candle" class="hide" aria-hidden="true">
+  <div class="flame" id="companionFlame"></div>
+  <div class="wax"></div>
+</div>
+
+<!-- ENTRY -->
+<section id="entry">
+  <div class="label eyebrow">a letter from kathmandu</div>
+  <div class="big-candle-deco" aria-hidden="true">
+    <div class="flame"></div>
+    <div class="wax"></div>
+  </div>
+  <h1 id="entryTitle">For Didi</h1>
+  <p class="sub" id="entrySub"></p>
+  <button id="enterBtn">Open your letter</button>
+  <div class="scroll-cue"><span></span>scroll</div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="envelope-tag label">happy birthday</div>
+  <div class="letter-card" id="letterCard">
+    <div class="letter-greeting" id="letterGreeting">Dear Didi,</div>
+    <div class="letter-body" id="letterBody">
+      <!-- filled by JS from CONFIG.message -->
+    </div>
+    <div class="letter-sign" id="letterSign">— your little brother</div>
+  </div>
+</section>
+
+<!-- WHY — the feeling behind this page -->
+<section id="why">
+  <div class="label">before you go on</div>
+  <h2 id="whyTitle">Why a whole website?</h2>
+  <div class="why-body" id="whyBody">
+    <!-- filled by JS from CONFIG.why -->
+  </div>
+  <div class="why-rule" aria-hidden="true"></div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <div class="mem-head">
+    <div class="label">memory lane</div>
+    <h2>Every one of these still makes me smile</h2>
+  </div>
+  <div class="mem-rail" id="memRail">
+    <!-- filled by JS from CONFIG.photos -->
+  </div>
+</section>
+
+<!-- PHOTOBOOTH — make a new memory, right now -->
+<section id="booth">
+  <div class="mem-head">
+    <div class="label">make a new memory</div>
+    <h2 id="boothTitle">Now pose for me, Didi</h2>
+    <p class="booth-sub" id="boothSub"></p>
+  </div>
+
+  <div class="booth-frame" id="boothFrame">
+    <video id="boothVideo" autoplay playsinline muted></video>
+    <div class="booth-count" id="boothCount" aria-live="polite"></div>
+    <div class="booth-prompt" id="boothPrompt"></div>
+  </div>
+
+  <button id="boothStart">Open the camera 📸</button>
+  <p class="mic-note" id="boothNote">Your camera stays on this page only — nothing is uploaded anywhere. The photos save straight to your device, in full quality.</p>
+
+  <div class="booth-actions" id="boothActions" hidden>
+    <button id="boothAgain">One more 📸</button>
+    <button id="boothAll">Download all photos</button>
+    <button id="boothStrip">Download the photo strip</button>
+    <button id="boothClose">Close camera</button>
+  </div>
+
+  <div class="booth-gallery" id="boothGallery"></div>
+</section>
+
+<!-- NOTES — small true things -->
+<section id="notes">
+  <div class="mem-head">
+    <div class="label">small true things</div>
+    <h2 id="notesTitle">Things I noticed but never said</h2>
+  </div>
+  <div class="notes-grid" id="notesGrid">
+    <!-- filled by JS from CONFIG.littleThings -->
+  </div>
+</section>
+
+<!-- WISH -->
+<section id="wish">
+  <div class="label">make a wish</div>
+  <h2>Blow out the candle, Didi</h2>
+  <p style="opacity:.75; max-width:38ch;">Close your eyes for a second first. Wishes count more when you mean them.</p>
+
+  <div class="candle-rig" aria-hidden="true">
+    <div class="smoke" id="smoke1"></div>
+    <div class="smoke" id="smoke2"></div>
+    <div class="flame" id="mainFlame"></div>
+    <div class="wax"></div>
+  </div>
+
+  <div class="countdown" id="countdown" aria-live="polite"></div>
+  <p class="wish-after" id="wishAfter" aria-live="polite"></p>
+
+  <button id="blowBtn"><div class="fill" id="blowFill"></div><span id="blowLabel">Hold to blow</span></button>
+  <p class="mic-note" id="micNote">Press and hold the button above — or <button id="micEnable">let your microphone hear you blow 🎤</button></p>
+</section>
+
+<!-- SURPRISE -->
+<section id="surprise">
+  <div class="label">the surprise</div>
+  <p class="veil">...</p>
+  <div class="gift-card" id="giftCard">
+    <h3 id="giftTitle">One more thing, Didi</h3>
+    <div id="giftBody"><!-- filled by JS --></div>
+    <div class="letter-sign" id="giftSign" style="opacity:1;">— with all my love</div>
+  </div>
+  <button id="downloadBtn">Download your keepsake card</button>
+</section>
+
+<footer>
+  <div id="footerNote">made with love, from Kathmandu</div>
+  <p class="ps" id="footerPs"></p>
+</footer>
+
+<!-- Background Music (plays automatically when letter is opened) -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="audio/background-music.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="keepsakeCanvas" width="1000" height="1250" style="display:none;"></canvas>
+
+<script>
+/* ======================================================================
+   EDIT ME — everything you'll want to personalize lives in this block.
+   The defaults below are honest placeholders. The page becomes HERS the
+   moment you replace them with the things only the two of you know.
+   ====================================================================== */
+const CONFIG = {
+  sisterName: "Didi",              // e.g. "Sunita Didi" — shown in the title
+  yourName: "your little brother", // signature on the letter
+
+  entryTitle: "For Didi",
+  entrySub: "I'm good at building things but maybe I am not that good at expressing my feelings in words, so I want you to know how I am feeling your absence in your most important day and how much I love you and miss you. I hope this small website will make you smile and feel my love from far away.",
+
+  letterGreeting: "Dear Didi,",
+  // Each string becomes its own paragraph. Replace with your real message.
+  message: [
+    "I've been trying to do something that would make you smile and even from far apart, there's not a single day I haven't thought of you because in the happy moments I want to share my laughter with you and in the sad times, I want to share my feelings with you and I know you will always understand how I am feeling and just sharing my feelings with you makes me feel like I have overcame the sadness. This website is small way from my side to show how much I love you and how much I have missed you."
+  ],
+
+  // WHY — the part most gifts skip: what it felt like to make this.
+  whyTitle: "Why a whole website?",
+  why: [
+    "You might be wondering why your brother built you an entire website instead of just sending a message.",
+    "Because a text gets buried in a chat by tomorrow. A card ends up in a drawer. But this took me nights — and every minute of it was spent thinking about you, which was honestly the whole point.",
+    "Every line of this page was typed by hand. No template, no shortcut. Just me, too much chiya, and all the things I never manage to say out loud."
+  ],
+
+  // PHOTOS: add your files to a "photos" folder next to this html file.
+  // src = filename inside that folder, caption = short line under it.
+  // Placeholders will show until real files exist at those paths.
+  photos: [
+    { src: "photos/1.jpg", caption: "The last trip to Manakamana before you left." },
+    { src: "photos/2.jpg", caption: "The fight pose replica that makes me smile everytime I see it." },
+    { src: "photos/3.jpg", caption: "You, being you.(Hantakali)" },
+    { src: "photos/4.jpg", caption: "The moment I was so proud of you." },
+    { src: "photos/5.jpg", caption: "The childish nature of us that I always cherish." }
+  ],
+
+  // PHOTOBOOTH — she poses, the page counts down 3..2..1 and takes the
+  // photo (nothing is uploaded — it all stays on her device). One prompt
+  // per shot; write prompts in your sibling voice, bossy and affectionate.
+  boothTitle: "Now pose for me, Didi",
+  boothSub: "Those photos up there are old ones. Let's take a new one — right now, on your birthday, exactly as you are. Fix your hair if you must (you already look great), and do what the screen says.",
+  posePrompts: [
+    "First — your biggest birthday smile. The real one.",
+    "Now your best filmy pose. Full drama, I'm serious.",
+    "Last one — blow a kiss this way. I'll pretend it reached Kathmandu."
+  ],
+
+  // SMALL TRUE THINGS — short handwritten notes. This is where the page
+  // gets personal: write the tiny specific things only you two know.
+  notesTitle: "Things I noticed but never said",
+  littleThings: [
+    "You always want me to live the life that you wanted to live, thank you for everything you have done for me.",
+    "You were always the stronger one but I know how much pain you had hidden inside you just to make me feel safe.",
+    "You are the prettiest and the most beautiful person in my life and I love you soooo much.",
+    "You made my childhood so much better by being there and had gave all the love and care that I needed.",
+    "Whenever there's a topic of the best sister, you know I had already won because I have you as my sister and I am the luckiest brother in the world.",
+  ],
+
+  giftTitle: "One more thing, Didi",
+  giftBody: [
+    "That candle you just blew out — make the wish real. I'm working on it from this side too.",
+    "I know you are working so hard for us, our family, and I want you to know that you are not alone, I will try my all best to help us be a happier and a better family and I will always be there for you no matter what.",
+    "Happy birthday. I love you more than this page could ever fit."
+  ],
+  giftSign: "— with all my love, from home",
+
+  // Shown for a moment after she blows the candle out.
+  wishAfter: "It's on its way up. Don't tell anyone what it was.",
+
+  footerNote: "made with love, from Kathmandu",
+  footerPs: "P.S. If you're reading this on your phone at night — that's exactly how I built it. Same sky, same stars, just a few hundred kilometres apart."
+};
+/* ====================================================================== */
+
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAME_SLUG = (CONFIG.sisterName || 'didi').toLowerCase().replace(/\s+/g,'-');
+
+// ---- apply config to DOM ----
+function setText(id, value){ document.getElementById(id).textContent = value; }
+function fillParagraphs(id, lines, stagger){
+  const el = document.getElementById(id);
+  lines.forEach((line, i) => {
+    const p = document.createElement('p');
+    p.textContent = line;
+    if(stagger) p.style.transitionDelay = `${i * stagger}s`;
+    el.appendChild(p);
+  });
+}
+
+setText('entryTitle', CONFIG.entryTitle);
+setText('entrySub', CONFIG.entrySub);
+setText('letterGreeting', CONFIG.letterGreeting);
+setText('letterSign', CONFIG.yourName ? `— ${CONFIG.yourName}` : '');
+fillParagraphs('letterBody', CONFIG.message, 0.35);
+setText('whyTitle', CONFIG.whyTitle);
+fillParagraphs('whyBody', CONFIG.why, 0.4);
+setText('notesTitle', CONFIG.notesTitle);
+setText('boothTitle', CONFIG.boothTitle);
+setText('boothSub', CONFIG.boothSub);
+setText('giftTitle', CONFIG.giftTitle);
+fillParagraphs('giftBody', CONFIG.giftBody, 0);
+setText('giftSign', CONFIG.giftSign);
+setText('footerNote', CONFIG.footerNote);
+setText('footerPs', CONFIG.footerPs || '');
+document.title = `For ${CONFIG.sisterName} — A Birthday Letter`;
+
+// sign-off delay comes after all letter paragraphs
+document.getElementById('letterSign').style.transitionDelay = `${CONFIG.message.length * 0.35}s`;
+
+// ---- memory cards (built with DOM APIs so captions/paths can't break markup) ----
+const memRail = document.getElementById('memRail');
+CONFIG.photos.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'mem-card';
+  const img = document.createElement('img');
+  img.className = 'mem-photo';
+  img.src = p.src;
+  img.alt = p.caption;
+  img.addEventListener('error', () => {
+    const fb = document.createElement('div');
+    fb.className = 'mem-photo-fallback';
+    fb.textContent = `Add ${p.src} to see this photo`;
+    img.replaceWith(fb);
+  });
+  const cap = document.createElement('div');
+  cap.className = 'mem-caption';
+  cap.textContent = p.caption;
+  card.append(img, cap);
+  memRail.appendChild(card);
+});
+
+// ---- small true things notes ----
+const notesGrid = document.getElementById('notesGrid');
+if(CONFIG.littleThings && CONFIG.littleThings.length){
+  CONFIG.littleThings.forEach(t => {
+    const n = document.createElement('div');
+    n.className = 'note';
+    n.textContent = t;
+    notesGrid.appendChild(n);
+  });
+} else {
+  document.getElementById('notes').style.display = 'none';
+}
+
+// ---- starfield ----
+(function stars(){
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  let pts = [];
+  function resize(){
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    pts = Array.from({length: 140}, () => ({
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      r: Math.random()*1.4+0.3, p: Math.random()*Math.PI*2, s: Math.random()*0.02+0.01
+    }));
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#fff';
+    pts.forEach(pt=>{
+      pt.p += pt.s;
+      ctx.globalAlpha = 0.25 + Math.abs(Math.sin(pt.p))*0.6;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, 7); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if(!REDUCED) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ---- companion candle visibility ----
+const companion = document.getElementById('companion-candle');
+const entryEl = document.getElementById('entry');
+const wishEl = document.getElementById('wish');
+const io1 = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.target === entryEl){
+      companion.classList.toggle('hide', e.isIntersecting);
+    }
+    if(e.target === wishEl){
+      companion.classList.toggle('near', e.isIntersecting);
+      if(e.isIntersecting) companion.classList.add('hide');
+    }
+  });
+}, { threshold: 0.4 });
+io1.observe(entryEl);
+io1.observe(wishEl);
+
+// ---- enter button ----
+document.getElementById('enterBtn').addEventListener('click', ()=>{
+  document.getElementById('letter').scrollIntoView({behavior:'smooth'});
+  // Start background music on user interaction (browsers require this)
+  bgMusic.play().catch(()=>{}); // silently fail if no audio file
+});
+
+// ---- letter reveal ----
+const letterCard = document.getElementById('letterCard');
+new IntersectionObserver((entries)=>{
+  entries.forEach(e=> e.isIntersecting && letterCard.classList.add('visible'));
+},{threshold:.25}).observe(letterCard);
+
+// ---- why section reveal ----
+const whyEl = document.getElementById('why');
+new IntersectionObserver((entries)=>{
+  entries.forEach(e=> e.isIntersecting && whyEl.classList.add('visible'));
+},{threshold:.3}).observe(whyEl);
+
+// ---- memory cards + notes reveal ----
+const inViewObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting));
+}, { threshold:.5 });
+document.querySelectorAll('.mem-card, .note').forEach(el => inViewObserver.observe(el));
+
+// ---- background music (auto-play on letter open) ----
+const bgMusic = document.getElementById('bgMusic');
+bgMusic.volume = 0.4; // gentle background volume
+
+// ---- candle blow interaction ----
+const blowBtn = document.getElementById('blowBtn');
+const blowFill = document.getElementById('blowFill');
+const blowLabel = document.getElementById('blowLabel');
+const mainFlame = document.getElementById('mainFlame');
+const countdownEl = document.getElementById('countdown');
+const smokeEls = [document.getElementById('smoke1'), document.getElementById('smoke2')];
+let holding = false, holdStart = 0, holdRAF = null, blown = false;
+const HOLD_MS = 2200;
+
+function startHold(){
+  if(blown || holding) return;
+  holding = true; holdStart = performance.now();
+  step();
+}
+function step(){
+  if(!holding) return;
+  const t = Math.min(1, (performance.now()-holdStart)/HOLD_MS);
+  blowFill.style.transform = `scaleX(${t})`;
+  const remain = Math.ceil((1-t)*3);
+  countdownEl.textContent = t < 1 ? (remain>0 ? remain : '') : '';
+  if(t >= 1){ finishBlow(); return; }
+  holdRAF = requestAnimationFrame(step);
+}
+function cancelHold(){
+  holding = false;
+  cancelAnimationFrame(holdRAF);
+  if(!blown){ blowFill.style.transform = 'scaleX(0)'; countdownEl.textContent=''; }
+}
+function finishBlow(){
+  if(blown) return;
+  holding = false; blown = true;
+  blowLabel.textContent = 'Blown out 🕯️';
+  mainFlame.classList.add('out');
+  smokeEls.forEach(s=>{ s.classList.add('show'); setTimeout(()=>s.classList.remove('show'), 1700); });
+  countdownEl.textContent = '';
+  const wishAfter = document.getElementById('wishAfter');
+  wishAfter.textContent = CONFIG.wishAfter || '';
+  wishAfter.classList.add('show');
+  launchLanterns();
+  burstConfetti();
+  revealSurprise();
+}
+blowBtn.addEventListener('pointerdown', startHold);
+blowBtn.addEventListener('pointerup', cancelHold);
+blowBtn.addEventListener('pointerleave', cancelHold);
+blowBtn.addEventListener('pointercancel', cancelHold);
+blowBtn.addEventListener('keydown', (e)=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); startHold(); } });
+blowBtn.addEventListener('keyup', (e)=>{ if(e.key===' '||e.key==='Enter') cancelHold(); });
+
+// ---- optional mic-based blow detection (opt-in: browsers need a gesture,
+//      and an unexplained permission popup on page load would spook her) ----
+const micNote = document.getElementById('micNote');
+document.getElementById('micEnable').addEventListener('click', async ()=>{
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const source = ctx.createMediaStreamSource(stream);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 512;
+    source.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    micNote.textContent = 'Microphone ready — blow gently toward your screen.';
+    let sustained = 0;
+    function poll(){
+      if(blown) return;
+      analyser.getByteFrequencyData(data);
+      const avg = data.reduce((a,b)=>a+b,0)/data.length;
+      if(avg > 42){
+        sustained++;
+        if(sustained > 6){ finishBlow(); return; }
+      } else {
+        sustained = Math.max(0, sustained-1);
+      }
+      requestAnimationFrame(poll);
+    }
+    poll();
+  } catch(e){
+    micNote.textContent = 'Microphone not available — just press and hold the button to blow the candle.';
+  }
+});
+
+// ---- birthday photobooth ----
+// High quality on purpose: we ask the camera for its maximum resolution and
+// capture frames at the video's native size (not the preview size), exported
+// as lossless PNG. The preview and the saved photo are both mirrored, so what
+// she sees is exactly what she gets.
+const boothVideo = document.getElementById('boothVideo');
+const boothFrame = document.getElementById('boothFrame');
+const boothCount = document.getElementById('boothCount');
+const boothPrompt = document.getElementById('boothPrompt');
+const boothStart = document.getElementById('boothStart');
+const boothNote = document.getElementById('boothNote');
+const boothActions = document.getElementById('boothActions');
+const boothGallery = document.getElementById('boothGallery');
+const flash = document.getElementById('flash');
+let boothStream = null, shots = [], shooting = false;
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function openCamera(){
+  boothStream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: 'user', width: { ideal: 4096 }, height: { ideal: 2160 } },
+    audio: false
+  });
+  boothVideo.srcObject = boothStream;
+  await new Promise(r => { boothVideo.onloadedmetadata = r; });
+  await boothVideo.play();
+}
+
+function flashPop(){
+  if(REDUCED) return;
+  flash.classList.remove('pop');
+  void flash.offsetWidth; // restart the animation
+  flash.classList.add('pop');
+}
+
+function captureShot(){
+  const w = boothVideo.videoWidth, h = boothVideo.videoHeight;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.translate(w, 0); x.scale(-1, 1);
+  x.drawImage(boothVideo, 0, 0, w, h);
+  return c;
+}
+
+async function takeOne(promptText){
+  boothPrompt.textContent = promptText;
+  await sleep(1500);
+  for(let n = 3; n >= 1; n--){
+    boothCount.textContent = n;
+    await sleep(1000);
+  }
+  boothCount.textContent = '';
+  flashPop();
+  const canvas = captureShot();
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+  const url = URL.createObjectURL(blob);
+  shots.push({ canvas, url, prompt: promptText });
+  addPhotoCard(shots.length - 1);
+  boothPrompt.textContent = 'Got it! 📸';
+  await sleep(1100);
+  boothPrompt.textContent = '';
+}
+
+function addPhotoCard(i){
+  const s = shots[i];
+  const card = document.createElement('div');
+  card.className = 'photo-card';
+  const img = document.createElement('img');
+  img.src = s.url;
+  img.alt = s.prompt;
+  const cap = document.createElement('div');
+  cap.className = 'pc-cap';
+  const label = document.createElement('span');
+  label.textContent = `birthday me, #${i+1}`;
+  const dl = document.createElement('a');
+  dl.className = 'pc-dl';
+  dl.href = s.url;
+  dl.download = `${NAME_SLUG}-birthday-photo-${i+1}.png`;
+  dl.textContent = '⬇';
+  dl.title = 'Download this photo in full quality';
+  dl.setAttribute('aria-label', `Download photo ${i+1}`);
+  cap.append(label, dl);
+  card.append(img, cap);
+  boothGallery.appendChild(card);
+}
+
+boothStart.addEventListener('click', async ()=>{
+  if(shooting) return;
+  boothStart.disabled = true;
+  try{
+    if(!boothStream || !boothStream.active) await openCamera();
+    boothFrame.style.display = 'block';
+    boothStart.style.display = 'none';
+    boothActions.hidden = true;
+    shooting = true;
+    for(const p of CONFIG.posePrompts) await takeOne(p);
+    shooting = false;
+    boothActions.hidden = false;
+    boothNote.textContent = 'Tap ⬇ on any photo to save it in full quality — or grab them all at once below.';
+  } catch(e){
+    shooting = false;
+    boothNote.textContent = 'Camera not available — check the browser permission and try the button again. The rest of the page still works without it.';
+  }
+  boothStart.disabled = false;
+});
+
+document.getElementById('boothAgain').addEventListener('click', async ()=>{
+  if(shooting || !boothStream || !boothStream.active) return;
+  shooting = true;
+  await takeOne('This one is yours — any pose you like.');
+  shooting = false;
+});
+
+document.getElementById('boothClose').addEventListener('click', ()=>{
+  if(boothStream){ boothStream.getTracks().forEach(t => t.stop()); boothStream = null; }
+  boothFrame.style.display = 'none';
+  boothStart.textContent = 'Reopen the camera 📸';
+  boothStart.style.display = 'inline-block';
+});
+
+// download every shot, full resolution, one by one
+document.getElementById('boothAll').addEventListener('click', async ()=>{
+  for(let i = 0; i < shots.length; i++){
+    const a = document.createElement('a');
+    a.href = shots[i].url;
+    a.download = `${NAME_SLUG}-birthday-photo-${i+1}.png`;
+    a.click();
+    await sleep(600); // give the browser room between downloads
+  }
+});
+
+// compose all shots into one tall photobooth strip
+document.getElementById('boothStrip').addEventListener('click', ()=>{
+  if(!shots.length) return;
+  const W = 1080, M = 48;
+  const innerW = W - M*2;
+  const heights = shots.map(s => Math.round(innerW * s.canvas.height / s.canvas.width));
+  const H = M + heights.reduce((a,h) => a + h + M, 0) + 130;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const grad = x.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#F8F1E1'); grad.addColorStop(1,'#F1E6CE');
+  x.fillStyle = grad; x.fillRect(0,0,W,H);
+  let y = M;
+  shots.forEach((s,i)=>{
+    x.save();
+    x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = 18; x.shadowOffsetY = 8;
+    x.fillStyle = '#fff';
+    x.fillRect(M-10, y-10, innerW+20, heights[i]+20);
+    x.restore();
+    x.drawImage(s.canvas, M, y, innerW, heights[i]);
+    y += heights[i] + M;
+  });
+  x.fillStyle = '#2B2440';
+  x.textAlign = 'center';
+  x.font = '700 54px Caveat, cursive';
+  const dateStr = new Date().toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' });
+  x.fillText(`Happy Birthday, ${CONFIG.sisterName} — ${dateStr}`, W/2, H-60);
+  c.toBlob(blob=>{
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${NAME_SLUG}-birthday-photostrip.png`;
+    a.click();
+    setTimeout(()=> URL.revokeObjectURL(a.href), 5000);
+  }, 'image/png');
+});
+
+// ---- sky lanterns: the wish, visibly on its way up ----
+function launchLanterns(){
+  if(REDUCED) return;
+  const rig = document.querySelector('.candle-rig').getBoundingClientRect();
+  for(let i=0;i<3;i++){
+    const l = document.createElement('div');
+    l.className = 'lantern';
+    l.setAttribute('aria-hidden','true');
+    const x = rig.left + rig.width/2 - 22 + (i-1)*34;
+    l.style.left = `${x}px`;
+    l.style.top = `${rig.top}px`;
+    document.body.appendChild(l);
+    const drift = (i-1)*90 + (Math.random()-0.5)*60;
+    l.animate([
+      { transform:'translate(0,0) scale(.45)', opacity:0 },
+      { transform:`translate(${drift*0.2}px, -14vh) scale(.95)`, opacity:1, offset:.14 },
+      { transform:`translate(${drift*0.6}px, -55vh) scale(.8)`, opacity:.95, offset:.6 },
+      { transform:`translate(${drift}px, -115vh) scale(.55)`, opacity:0 }
+    ], { duration: 8000 + i*1600, delay: i*650, easing:'cubic-bezier(.25,.4,.45,1)', fill:'forwards' });
+    setTimeout(()=> l.remove(), 12000 + i*2300);
+  }
+}
+
+// ---- confetti ----
+const confettiCanvas = document.getElementById('confetti-canvas');
+const cctx = confettiCanvas.getContext('2d');
+function resizeConfetti(){ confettiCanvas.width = innerWidth; confettiCanvas.height = innerHeight; }
+resizeConfetti(); window.addEventListener('resize', resizeConfetti);
+let particles = [];
+let confettiRunning = false;
+function burstConfetti(){
+  if(REDUCED) return;
+  const colors = ['#F5A54B','#FFD98A','#E2949B','#F8F1E1','#8f9bff'];
+  for(let i=0;i<140;i++){
+    particles.push({
+      x: confettiCanvas.width/2, y: confettiCanvas.height*0.55,
+      vx: (Math.random()-0.5)*14, vy: (Math.random()-1.6)*14,
+      g: 0.35 + Math.random()*0.15,
+      size: 4+Math.random()*5,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      rot: Math.random()*360, vr: (Math.random()-0.5)*12,
+      life: 0
+    });
+  }
+  if(!confettiRunning){ confettiRunning = true; requestAnimationFrame(confettiLoop); }
+}
+function confettiLoop(){
+  cctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+  particles.forEach(p=>{
+    p.vy += p.g*0.06; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life++;
+    cctx.save();
+    cctx.translate(p.x,p.y); cctx.rotate(p.rot*Math.PI/180);
+    cctx.fillStyle = p.color;
+    cctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+    cctx.restore();
+  });
+  particles = particles.filter(p=> p.y < confettiCanvas.height+40 && p.life < 400);
+  if(particles.length){ requestAnimationFrame(confettiLoop); } else { confettiRunning = false; }
+}
+
+// ---- reveal surprise + keepsake download ----
+function revealSurprise(){
+  // Show the entire surprise section first
+  document.getElementById('surprise').classList.add('show');
+  setTimeout(()=>{
+    document.getElementById('surprise').scrollIntoView({behavior:'smooth', block:'center'});
+  }, 2200); // let her watch the lanterns for a moment first
+  setTimeout(()=>{
+    document.querySelector('.veil').style.display='none';
+    document.getElementById('giftCard').classList.add('show');
+    document.getElementById('downloadBtn').classList.add('show');
+  }, 3100);
+}
+
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+  const canvas = document.getElementById('keepsakeCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  function drawCard(img){
+    // background
+    const grad = ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0, '#F8F1E1'); grad.addColorStop(1, '#F1E6CE');
+    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+
+    // photo panel
+    const px=60, py=60, pw=W-120, ph=560;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(px,py,pw,ph); ctx.clip();
+    if(img){
+      const ir = img.width/img.height, pr = pw/ph;
+      let dw,dh,dx,dy;
+      if(ir>pr){ dh=ph; dw=ph*ir; dx=px-(dw-pw)/2; dy=py; }
+      else { dw=pw; dh=pw/ir; dx=px; dy=py-(dh-ph)/2; }
+      ctx.drawImage(img,dx,dy,dw,dh);
+    } else {
+      ctx.fillStyle = '#2E3570'; ctx.fillRect(px,py,pw,ph);
+      ctx.fillStyle = '#F8F1E1'; ctx.font = '28px sans-serif'; ctx.textAlign='center';
+      ctx.fillText('add a photo to see it here', W/2, py+ph/2);
+    }
+    ctx.restore();
+
+    // title
+    ctx.fillStyle = '#2B2440';
+    ctx.textAlign = 'center';
+    ctx.font = '700 64px Caveat, cursive';
+    ctx.fillText(`Happy Birthday, ${CONFIG.sisterName}`, W/2, py+ph+90);
+
+    // message
+    ctx.font = '30px Literata, serif';
+    ctx.fillStyle = '#4a4160';
+    wrapText(ctx, CONFIG.giftBody[CONFIG.giftBody.length-1], W/2, py+ph+150, W-160, 40);
+
+    // sign
+    ctx.font = '44px Caveat, cursive';
+    ctx.fillStyle = '#2B2440';
+    ctx.fillText(CONFIG.giftSign, W/2, H-60);
+
+    triggerDownload(canvas);
+  }
+
+  function wrapText(ctx, text, cx, y, maxWidth, lh){
+    const words = text.split(' ');
+    let line = '', lines=[];
+    words.forEach(w=>{
+      const test = line + w + ' ';
+      if(ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w + ' '; }
+      else line = test;
+    });
+    lines.push(line);
+    lines.forEach((l,i)=> ctx.fillText(l.trim(), cx, y + i*lh));
+  }
+
+  function triggerDownload(canvas){
+    const a = document.createElement('a');
+    a.download = `happy-birthday-${(CONFIG.sisterName||'didi').toLowerCase().replace(/\s+/g,'-')}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  }
+
+  const firstPhoto = CONFIG.photos[0]?.src;
+  if(firstPhoto){
+    const testImg = new Image();
+    testImg.crossOrigin = 'anonymous';
+    testImg.onload = ()=> drawCard(testImg);
+    testImg.onerror = ()=> drawCard(null);
+    testImg.src = firstPhoto;
+  } else {
+    drawCard(null);
+  }
+});
+</script>
+</body>
+</html>
